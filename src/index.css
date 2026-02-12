@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================================
+   RED DE CUIDADOS DEL GRAN ARGÜELLO
+   Design System - Salud Mental & Comunidad
+   =========================================== */
+
+@layer base {
+  :root {
+    /* Paleta Principal - Tonos verdes y azules suaves */
+    --background: 150 20% 98%;
+    --foreground: 200 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 25% 15%;
+
+    /* Primary - Verde salud mental */
+    --primary: 168 45% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Azul suave cuidado */
+    --secondary: 200 30% 94%;
+    --secondary-foreground: 200 25% 25%;
+
+    /* Muted - Neutros suaves */
+    --muted: 150 15% 95%;
+    --muted-foreground: 200 15% 45%;
+
+    /* Accent - Verde claro */
+    --accent: 160 35% 90%;
+    --accent-foreground: 168 45% 25%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 20% 88%;
+    --input: 150 20% 88%;
+    --ring: 168 45% 35%;
+
+    --radius: 0.75rem;
+
+    /* Colores adicionales para el mapa */
+    --nodo: 168 60% 40%;
+    --centro-escucha: 200 55% 45%;
+    --comunidad-practicas: 280 40% 50%;
+
+    /* Sidebar */
+    --sidebar-background: 150 20% 97%;
+    --sidebar-foreground: 200 25% 25%;
+    --sidebar-primary: 168 45% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 160 35% 92%;
+    --sidebar-accent-foreground: 168 45% 25%;
+    --sidebar-border: 150 20% 90%;
+    --sidebar-ring: 168 45% 35%;
+  }
+
+  .dark {
+    --background: 200 25% 8%;
+    --foreground: 150 20% 95%;
+
+    --card: 200 25% 10%;
+    --card-foreground: 150 20% 95%;
+
+    --popover: 200 25% 10%;
+    --popover-foreground: 150 20% 95%;
+
+    --primary: 168 50% 45%;
+    --primary-foreground: 200 25% 8%;
+
+    --secondary: 200 25% 15%;
+    --secondary-foreground: 150 20% 90%;
+
+    --muted: 200 20% 15%;
+    --muted-foreground: 150 15% 60%;
+
+    --accent: 160 30% 18%;
+    --accent-foreground: 168 50% 70%;
+
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 20% 18%;
+    --input: 200 20% 18%;
+    --ring: 168 50% 45%;
+
+    --nodo: 168 55% 50%;
+    --centro-escucha: 200 50% 55%;
+    --comunidad-practicas: 280 35% 60%;
+
+    --sidebar-background: 200 25% 8%;
+    --sidebar-foreground: 150 20% 90%;
+    --sidebar-primary: 168 50% 45%;
+    --sidebar-primary-foreground: 200 25% 8%;
+    --sidebar-accent: 160 25% 15%;
+    --sidebar-accent-foreground: 168 50% 70%;
+    --sidebar-border: 200 20% 15%;
+    --sidebar-ring: 168 50% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Glassmorphism effect */
+  .glass {
+    @apply bg-white/80 backdrop-blur-md border border-white/20;
+  }
+
+  .dark .glass {
+    @apply bg-black/40 border-white/10;
+  }
+
+  /* Map marker colors */
+  .marker-nodo {
+    background-color: hsl(var(--nodo));
+  }
+  
+  .marker-centro-escucha {
+    background-color: hsl(var(--centro-escucha));
+  }
+  
+  .marker-comunidad-practicas {
+    background-color: hsl(var(--comunidad-practicas));
+  }
+
+  /* Section padding */
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  /* Container with max width */
+  .container-narrow {
+    @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 0;
+}
+
+.leaflet-popup-content-wrapper {
+  @apply rounded-lg shadow-lg;
+}
+
+.leaflet-popup-content {
+  margin: 12px 16px;
+}
